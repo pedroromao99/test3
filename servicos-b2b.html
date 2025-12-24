@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CyberNexus — Soluções B2B</title>
+  <meta name="description" content="CyberNexus B2B — auditoria, patching, monitorização e consultoria em GDPR / NIS2 / ISO27001 para PME." />
+  <meta name="theme-color" content="#0b1220" />
+  <style>
+    :root{
+      --bg:#0b1220; --card:#0d1931; --accent:#22d3ee; --primary:#1e90ff;
+      --text:#e6eef7; --muted:#a8b3c7; --border:#1f2b46; --maxw:1200px;
+      --ticker-gap:12px; --ticker-h:48px; --radius:12px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+    a{color:var(--accent);text-decoration:none}
+    img{display:block;max-width:100%;height:auto}
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+    /* Reserve space for ticker */
+    body{padding-bottom:calc(var(--ticker-h) + var(--ticker-gap));transition:padding-bottom .16s ease}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:60;background:linear-gradient(0deg, rgba(11,18,32,0.95), rgba(11,18,32,0.98));border-bottom:1px solid var(--border);height:64px;display:flex;align-items:center}
+    .nav{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:34px;height:34px}
+    .menu{display:flex;gap:10px;align-items:center}
+    .menu a{padding:8px 10px;border-radius:8px;color:var(--text);font-weight:600;font-size:14px}
+    .menu a[aria-current="page"]{background:rgba(255,255,255,0.02)}
+    .cta{background:linear-gradient(90deg,var(--accent),var(--primary));color:#001;padding:8px 14px;border-radius:10px;font-weight:800}
+
+    /* Hero */
+    main{padding:28px 0}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:36px 0;border-bottom:1px solid var(--border)}
+    .headline{font-size:30px;margin:0 0 12px}
+    .lead{color:var(--muted);margin:0 0 16px}
+    .hero-ctas{display:flex;gap:10px;flex-wrap:wrap}
+
+    /* Pricing table */
+    .pricing{background:linear-gradient(180deg, rgba(13,25,49,0.95), rgba(13,25,49,1));padding:14px;border-radius:var(--radius);border:1px solid var(--border)}
+    table.pricing{width:100%;border-collapse:collapse;font-size:14px}
+    table.pricing th, table.pricing td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,0.03);white-space:nowrap}
+    table.pricing th{font-weight:700;color:var(--muted);font-size:13px}
+    .plan-cta{display:inline-flex;padding:8px 10px;border-radius:8px;background:linear-gradient(90deg,var(--accent),var(--primary));color:#001;font-weight:800}
+
+    /* Grid */
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:20px;margin-top:18px}
+    .card{background:linear-gradient(180deg, rgba(13,25,49,0.95), rgba(13,25,49,1));padding:14px;border-radius:12px;border:1px solid var(--border)}
+    .section-title{font-size:18px;margin:0 0 8px}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* Simulator */
+    .panel label{display:block;color:var(--muted);margin-top:10px}
+    .panel input[type="number"], .panel select, textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text);margin-top:6px}
+    .actions{display:flex;gap:8px;margin-top:12px}
+    .btn{padding:10px 12px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),var(--primary));color:#001;font-weight:800;cursor:pointer}
+    .btn-ghost{padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text);cursor:pointer}
+    .estimate{margin-top:12px;padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);color:var(--muted)}
+
+    /* Compliance table */
+    .compliance-table{width:100%;border-collapse:collapse;margin-top:8px}
+    .compliance-table th,.compliance-table td{padding:8px;border-bottom:1px solid rgba(255,255,255,0.03);text-align:left}
+
+    /* Footer & ticker */
+    footer{padding:20px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02);margin-top:36px;position:relative;z-index:90}
+    .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .small{font-size:13px;color:var(--muted)}
+
+    .ticker-wrap{position:fixed;left:0;right:0;bottom:0;height:var(--ticker-h);display:flex;align-items:center;background:linear-gradient(180deg, rgba(11,18,32,0.98), rgba(11,18,32,0.98));border-top:1px solid rgba(255,255,255,0.02);z-index:80;padding:0 12px;box-sizing:border-box}
+    .ticker{display:inline-block;white-space:nowrap;animation:scroll 20s linear infinite}
+    .ticker span{display:inline-block;padding:0 28px;color:var(--muted);font-size:13px}
+    @keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero, .grid{grid-template-columns:1fr}
+      .menu a{display:none}
+      .menu .cta{display:inline-flex}
+      .ticker span{padding:0 16px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav" role="navigation" aria-label="Navegação principal">
+      <a class="brand" href="index.html" aria-label="Ir para a página inicial" style="text-decoration:none;display:flex;align-items:center">
+        <img src="logo.png" alt="CyberNexus" />
+        <div style="margin-left:8px">
+          <div class="title">CYBERNEXUS</div>
+          <div style="font-size:12px;color:var(--muted)">Auditoria • Patching • Compliance</div>
+        </div>
+      </a>
+
+      <div class="menu" role="menubar" aria-label="Menu principal">
+        <a href="index.html">Home</a>
+        <a href="servicos-b2b.html" aria-current="page">Soluções B2B</a>
+        <a href="servicos-b2c.html">Soluções B2C</a>
+        <a href="sobre.html">Sobre</a>
+        <a class="cta" href="contactos.html">Agendar</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container" role="main" aria-labelledby="b2b-title">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="b2b-title">
+      <div>
+        <h1 id="b2b-title" class="headline">Soluções B2B para PME — Auditoria, Patching, Monitorização e Compliance</h1>
+        <p class="lead">Planos modulares com SLAs configuráveis. Explicamos NIS2, ISO27001 e GDPR e mostramos preços claros para cada serviço.</p>
+
+        <div class="hero-ctas">
+          <a class="cta" href="#simulator">Abrir simulador</a>
+          <a class="btn-ghost" href="#pricing-summary" style="padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);text-decoration:none">Ver preços</a>
+          <a class="btn-ghost" href="#contactos" style="padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);text-decoration:none">Solicitar proposta</a>
+        </div>
+      </div>
+
+      
+    </section>
+
+    <!-- Pricing summary -->
+    <section id="pricing-summary" class="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title" class="section-title">Resumo de preços (indicativo)</h2>
+      <table class="pricing" aria-label="Tabela de preços">
+        <thead>
+          <tr><th>Serviço</th><th>Inclui</th><th>Preço</th><th>Observações</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Auditoria Essencial</td><td>Inventário, scan, relatório priorizado</td><td style="font-weight:800">€250 + €18 / endpoint (único)</td><td>Relatório em 48–72h</td></tr>
+          <tr><td>Patching Gerido</td><td>Automação, janelas, rollback</td><td style="font-weight:800">€6 / endpoint / mês</td><td>Planos mensais</td></tr>
+          <tr><td>Monitorização</td><td>Alertas, triagem, reporting</td><td style="font-weight:800">€7 / endpoint / mês</td><td>Integração SIEM opcional</td></tr>
+          <tr><td>Consultoria Compliance</td><td>GDPR / NIS2 / ISO27001 — projeto</td><td style="font-weight:800">Desde €1.200 (projeto)</td><td>Projeto por fases</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:8px;color:var(--muted);font-size:13px">Valores indicativos; proposta formal após avaliação técnica. Add‑ons: backup cloud, visitas on‑site, configuração de rede.</div>
+    </section>
+
+    <!-- Main grid -->
+    <section class="grid" aria-labelledby="simulator-title">
+      <div>
+        <div class="card">
+          <h3 id="simulator-title" class="section-title">Explicações rápidas: NIS2, ISO27001 e GDPR</h3>
+          <table class="compliance-table" aria-hidden="false">
+            <thead><tr><th>Regime</th><th>O que exige</th><th>Quando aplica</th></tr></thead>
+            <tbody>
+              <tr><td>NIS2</td><td>Gestão de risco, medidas técnicas e reporte de incidentes</td><td>Entidades essenciais/importantes na UE</td></tr>
+              <tr><td>ISO 27001</td><td>Sistema de Gestão de Segurança da Informação (SGSI)</td><td>Organizações que formalizam gestão de risco</td></tr>
+              <tr><td>GDPR</td><td>Proteção de dados pessoais e direitos dos titulares</td><td>Qualquer tratamento de dados pessoais na UE</td></tr>
+            </tbody>
+          </table>
+          <div style="margin-top:8px;color:var(--muted);font-size:13px">Na proposta incluímos checklist de evidências e plano de remediação alinhado com NIS2/GDPR/ISO27001.</div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3 class="section-title">Exemplos numéricos</h3>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+            <div style="background:rgba(255,255,255,0.02);padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)"><strong>25 endpoints</strong><div style="color:var(--muted);margin-top:6px">Patching: €150/mês • Auditoria: €700</div></div>
+            <div style="background:rgba(255,255,255,0.02);padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)"><strong>50 endpoints</strong><div style="color:var(--muted);margin-top:6px">Patching: €300/mês • Auditoria: €1.150</div></div>
+            <div style="background:rgba(255,255,255,0.02);padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)"><strong>200 endpoints</strong><div style="color:var(--muted);margin-top:6px">Patching: €1.200/mês • Auditoria: €3.850</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3 class="section-title">O que está incluído nas propostas</h3>
+          <ul style="color:var(--muted);margin:8px 0 0 18px">
+            <li>Inventário de ativos e classificação</li>
+            <li>Plano de remediação priorizado</li>
+            <li>Janelas de patching, testes e rollback</li>
+            <li>Playbooks de resposta a incidentes e evidências para auditoria</li>
+            <li>Formação e documentação para equipas internas</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Simulator panel -->
+      <aside class="panel" id="simulator-panel" aria-labelledby="simulator-panel-title">
+        <h3 id="simulator-panel-title" class="section-title">Simulador dinâmico B2B</h3>
+        <label for="service-select">Serviço</label>
+        <select id="service-select">
+          <option value="patch">Patching Gerido (mensal)</option>
+          <option value="monitor">Monitorização (mensal)</option>
+          <option value="audit">Auditoria Essencial (único)</option>
+          <option value="compliance">Consultoria Compliance (projeto)</option>
+          <option value="bundle">Pacote (Auditoria + Patching + Monitorização)</option>
+        </select>
+
+        <label for="plan-select">Plano / Nível</label>
+        <select id="plan-select">
+          <option value="standard">Standard</option>
+          <option value="priority">Priority</option>
+          <option value="premium">Premium</option>
+        </select>
+
+        <label for="endpoints">N.º de endpoints</label>
+        <input id="endpoints" type="number" min="1" value="50" />
+
+        <label for="complex">Complexidade</label>
+        <select id="complex">
+          <option value="low">Baixa</option>
+          <option value="medium" selected>Média</option>
+          <option value="high">Alta</option>
+        </select>
+
+        <label style="margin-top:8px"><input id="onsite" type="checkbox" /> Requer visita on‑site (custo único)</label>
+
+        <label for="sla">SLA</label>
+        <select id="sla">
+          <option value="standard">Standard (8/5)</option>
+          <option value="priority">Priority</option>
+          <option value="premium">Premium (24/7)</option>
+        </select>
+
+        <div class="actions">
+          <button id="calc" class="btn">Calcular</button>
+          <button id="apply-plan" class="btn-ghost">Aplicar seleção</button>
+        </div>
+
+        <div id="result" class="estimate" aria-live="polite" style="margin-top:12px">
+          <strong>Estimativa</strong>
+          <div style="margin-top:8px;color:var(--muted)">Preencha os parâmetros e clique em Calcular.</div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button id="request-proposal" class="btn-ghost" style="flex:1">Solicitar proposta</button>
+          <button id="contact-sales" class="btn" style="flex:1">Contactar vendas</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Contact -->
+    <section id="contactos" style="margin-top:18px">
+      <div class="card">
+        <h3 class="section-title">Contacte-nos</h3>
+        <p class="muted">Enviamos proposta formal com checklist NIS2/GDPR/ISO27001 e cronograma.</p>
+        <div style="display:grid;grid-template-columns:1fr 320px;gap:12px;margin-top:12px">
+          <div>
+            <input id="c-name" type="text" placeholder="Nome / Empresa" />
+            <input id="c-email" type="text" placeholder="Email" style="margin-top:8px"/>
+            <input id="c-phone" type="text" placeholder="Telefone (opcional)" style="margin-top:8px"/>
+            <textarea id="c-msg" rows="4" placeholder="Breve descrição" style="margin-top:8px;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)"></textarea>
+            <button id="c-send" class="btn" style="margin-top:8px">Enviar pedido</button>
+          </div>
+          <aside class="panel">
+            <div><strong>Email</strong><div style="color:var(--muted);margin-top:6px">contacto@cybernexus.pt</div></div>
+            <div style="margin-top:8px"><strong>Telefone</strong><div style="color:var(--muted);margin-top:6px">+351 919 657 073</div></div>
+            <div style="margin-top:8px"><strong>Localização</strong><div style="color:var(--muted);margin-top:6px">Setúbal, Portugal</div></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div style="display:flex;align-items:center;gap:12px">
+        <img src="logo.png" alt="CyberNexus" style="width:32px;height:32px" />
+        <div>
+          <div style="font-weight:700">CYBERNEXUS</div>
+          <div class="small">© 2025 CyberNexus</div>
+        </div>
+      </div>
+      <div class="small">Privacidade • Termos • Segurança</div>
+    </div>
+  </footer>
+
+  <!-- Bottom ticker -->
+  <div class="ticker-wrap" aria-hidden="false" role="status" aria-live="polite">
+    <div style="overflow:hidden;white-space:nowrap;width:100%">
+      <div class="ticker" id="ticker">
+        <span>Protegemos os seus dados conforme GDPR.</span>
+        <span>Resposta a propostas em 24–48h.</span>
+        <span>Oferecemos patching automático e serviços geridos.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* TICKER: ajusta padding-bottom para evitar sobreposição do footer */
+    (function(){
+      const root = document.documentElement;
+      const tickerWrap = document.querySelector('.ticker-wrap');
+      const ticker = document.getElementById('ticker');
+      const gap = parseInt(getComputedStyle(root).getPropertyValue('--ticker-gap')) || 12;
+      if(!tickerWrap || !ticker) return;
+      function updateTickerHeight(){
+        const rect = tickerWrap.getBoundingClientRect();
+        const height = Math.ceil(rect.height);
+        root.style.setProperty('--ticker-h', height + 'px');
+        document.body.style.paddingBottom = (height + gap) + 'px';
+        const footer = document.querySelector('footer');
+        if(footer){
+          footer.style.marginBottom = (height + gap) + 'px';
+          footer.style.zIndex = 90;
+          footer.style.position = footer.style.position || 'relative';
+        }
+      }
+      window.addEventListener('load', updateTickerHeight);
+      let resizeTimer;
+      window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(updateTickerHeight, 120); });
+      const mo = new MutationObserver(() => updateTickerHeight());
+      mo.observe(ticker, { childList: true, subtree: true, characterData: true });
+      tickerWrap.addEventListener('mouseenter', () => { ticker.style.animationPlayState = 'paused'; });
+      tickerWrap.addEventListener('mouseleave', () => { ticker.style.animationPlayState = 'running'; });
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) ticker.style.animation = 'none';
+      updateTickerHeight();
+    })();
+
+    /* SIMULATOR: lógica para B2B (patch, monitor, audit, compliance, bundle) */
+    (function(){
+      const rates = { patch:6, monitor:7 }; // €/endpoint/month
+      const auditBase = 250, auditPer = 18; // one-off
+      const complianceBase = 1200; // project start
+      const complexityFactor = { low:0.9, medium:1, high:1.35 };
+      const slaFactor = { standard:1, priority:1.12, premium:1.3 };
+      const onsiteFee = 120;
+
+      const elService = document.getElementById('service-select');
+      const elPlan = document.getElementById('plan-select');
+      const elEndpoints = document.getElementById('endpoints');
+      const elComplex = document.getElementById('complex');
+      const elOnsite = document.getElementById('onsite');
+      const elSla = document.getElementById('sla');
+      const elCalc = document.getElementById('calc');
+      const elApply = document.getElementById('apply-plan');
+      const elResult = document.getElementById('result');
+      const elBreak = document.getElementById('breakdown');
+
+      function fmt(v){ return v.toLocaleString('pt-PT',{style:'currency',currency:'EUR'}); }
+
+      function compute(){
+        const service = elService.value;
+        const endpoints = Math.max(1, parseInt(elEndpoints.value || 1));
+        const comp = elComplex.value;
+        const onsite = elOnsite.checked;
+        const sla = elSla.value;
+        const cf = complexityFactor[comp] || 1;
+        const sf = slaFactor[sla] || 1;
+
+        let monthly = 0, oneOff = 0, notes = [];
+
+        if(service === 'patch'){
+          monthly = Math.round(rates.patch * endpoints * cf * sf * 100) / 100;
+          notes.push('Patching gerido (mensal).');
+        } else if(service === 'monitor'){
+          monthly = Math.round(rates.monitor * endpoints * cf * sf * 100) / 100;
+          notes.push('Monitorização (mensal).');
+        } else if(service === 'audit'){
+          oneOff = Math.round((auditBase + auditPer * endpoints) * cf * sf);
+          notes.push('Auditoria (custo único).');
+        } else if(service === 'compliance'){
+          oneOff = Math.round(complianceBase * cf * sf);
+          notes.push('Consultoria compliance (projeto).');
+        } else if(service === 'bundle'){
+          oneOff = Math.round((auditBase + auditPer * endpoints) * cf * sf);
+          monthly = Math.round((rates.patch + rates.monitor) * endpoints * cf * sf * 100) / 100;
+          notes.push('Pacote: auditoria + serviços mensais.');
+        }
+
+        if(onsite){ oneOff += onsiteFee; notes.push('Visita on‑site incluída.'); }
+
+        let html = `<div><strong>Serviço:</strong> ${service.charAt(0).toUpperCase()+service.slice(1)}</div>`;
+        html += `<div style="margin-top:8px"><strong>Endpoints:</strong> ${endpoints}</div>`;
+        if(monthly) html += `<div style="margin-top:8px"><strong>Custo mensal estimado:</strong> <span style="color:var(--primary);font-weight:800">${fmt(monthly)}</span></div>`;
+        if(oneOff) html += `<div style="margin-top:8px"><strong>Custo único estimado:</strong> <span style="font-weight:700">${fmt(oneOff)}</span></div>`;
+        html += `<div style="margin-top:8px;color:var(--muted)">Complexidade: ${comp}; SLA: ${elSla.selectedOptions[0].text}; On-site: ${onsite ? 'Sim' : 'Não'}</div>`;
+        if(notes.length) html += `<div style="margin-top:8px;color:var(--muted)">${notes.join(' ')}</div>`;
+
+        elResult.innerHTML = `<strong>Estimativa</strong><div style="margin-top:8px">${html}</div>`;
+
+        // breakdown (if left column exists)
+        const breakdownEl = document.getElementById('breakdown');
+        if(breakdownEl){
+          let breakdown = `<div><strong>Detalhe de cálculo</strong></div>`;
+          if(monthly) breakdown += `<div style="margin-top:8px;color:var(--muted)">Mensal = taxa por endpoint × endpoints × complexidade × SLA</div>`;
+          if(oneOff) breakdown += `<div style="margin-top:8px;color:var(--muted)">Único = base + (por-endpoint × endpoints) × complexidade × SLA</div>`;
+          if(service === 'patch') breakdown += `<div style="margin-top:8px;color:var(--muted)">Taxa base por endpoint: ${fmt(rates.patch)}</div>`;
+          if(service === 'monitor') breakdown += `<div style="margin-top:8px;color:var(--muted)">Taxa base por endpoint: ${fmt(rates.monitor)}</div>`;
+          if(service === 'audit') breakdown += `<div style="margin-top:8px;color:var(--muted)">Auditoria base: ${fmt(auditBase)} + ${fmt(auditPer)} / endpoint</div>`;
+          if(service === 'compliance') breakdown += `<div style="margin-top:8px;color:var(--muted)">Projeto de compliance a partir de: ${fmt(complianceBase)}</div>`;
+          if(onsite) breakdown += `<div style="margin-top:8px;color:var(--muted)">Visita on-site: ${fmt(onsiteFee)}</div>`;
+          breakdownEl.innerHTML = breakdown;
+        }
+      }
+
+      elCalc.addEventListener('click', compute);
+      elApply.addEventListener('click', compute);
+
+      document.querySelectorAll('.plan-cta').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const service = btn.dataset.service || 'patch';
+          elService.value = service;
+          document.getElementById('simulator-panel').scrollIntoView({behavior:'smooth', block:'center'});
+          document.getElementById('simulator-panel').animate([{boxShadow:'0 0 0 0 rgba(34,211,238,0)'},{boxShadow:'0 8px 30px rgba(34,211,238,0.06)'}], {duration:420});
+        });
+      });
+
+      document.getElementById('request-proposal').addEventListener('click', () => {
+        const service = elService.value;
+        const endpoints = elEndpoints.value;
+        const comp = elComplex.value;
+        const sla = elSla.value;
+        const onsite = elOnsite.checked ? 'Sim' : 'Não';
+        const subject = `Pedido de proposta B2B — ${service}`;
+        const body = `Serviço: ${service}\nEndpoints: ${endpoints}\nComplexidade: ${comp}\nSLA: ${sla}\nVisita on-site: ${onsite}\n\nPeço proposta detalhada.`;
+        window.location.href = `mailto:contacto@cybernexus.pt?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+
+      document.getElementById('contact-sales').addEventListener('click', () => {
+        window.location.href = 'mailto:contacto@cybernexus.pt?subject=' + encodeURIComponent('Contacto vendas — CyberNexus');
+      });
+
+      document.getElementById('c-send').addEventListener('click', () => {
+        const name = document.getElementById('c-name').value || '';
+        const email = document.getElementById('c-email').value || '';
+        const phone = document.getElementById('c-phone').value || '';
+        const msg = document.getElementById('c-msg').value || '';
+        const subject = `Contacto — ${name || 'Sem nome'}`;
+        const body = `Nome/Empresa: ${name}\nEmail: ${email}\nTelefone: ${phone}\n\n${msg}`;
+        window.location.href = `mailto:contacto@cybernexus.pt?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+
+      // initial compute to show defaults
+      compute();
+    })();
+
+    // Accessibility: focus after anchor navigation
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function(){
+        const id = this.getAttribute('href').slice(1);
+        if(!id) return;
+        const el = document.getElementById(id);
+        if(el){
+          setTimeout(()=>{ el.setAttribute('tabindex','-1'); el.focus({preventScroll:true}); }, 300);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+

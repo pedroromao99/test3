@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sobre — CyberNexus</title>
+  <meta name="description" content="Sobre a CyberNexus: missão, visão, serviços (auditoria, patching, monitorização, compliance) e contactos." />
+  <meta name="theme-color" content="#0b1220" />
+  <style>
+    :root{
+      --bg:#0b1220; --bg-2:#0f172a; --card:#0d1931;
+      --accent:#22d3ee; --primary:#1e90ff; --text:#e6eef7; --muted:#a8b3c7;
+      --border:#1f2b46; --radius:12px; --maxw:1200px;
+      --ticker-gap:12px; --ticker-h:48px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+    a{color:var(--accent);text-decoration:none}
+    img{display:block;max-width:100%;height:auto}
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+    /* Reserve space for ticker */
+    body{padding-bottom:calc(var(--ticker-h) + var(--ticker-gap));transition:padding-bottom .16s ease}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:60;background:linear-gradient(0deg, rgba(11,18,32,0.95), rgba(11,18,32,0.98));border-bottom:1px solid var(--border);height:64px;display:flex;align-items:center}
+    .nav{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:34px;height:34px}
+    .menu{display:flex;gap:10px;align-items:center}
+    .menu a{padding:8px 10px;border-radius:8px;color:var(--text);font-weight:600;font-size:14px}
+    .menu a[aria-current="page"]{background:rgba(255,255,255,0.02)}
+    .cta{background:linear-gradient(90deg,var(--accent),var(--primary));color:#001;padding:8px 14px;border-radius:10px;font-weight:800}
+
+    /* Main */
+    main{padding:28px 0}
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:center;padding:36px 0;border-bottom:1px solid var(--border)}
+    .headline{font-size:28px;margin:0 0 8px}
+    .lead{color:var(--muted);margin:0 0 12px}
+
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:20px;margin-top:18px}
+    .card{background:linear-gradient(180deg, rgba(13,25,49,0.95), rgba(13,25,49,1));padding:16px;border-radius:12px;border:1px solid var(--border)}
+    .section-title{font-size:20px;margin:0 0 8px}
+    .muted{color:var(--muted);font-size:14px}
+
+    .values{display:flex;gap:12px;flex-wrap:wrap}
+    .value{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);min-width:160px}
+
+    .compliance-table{width:100%;border-collapse:collapse;margin-top:8px}
+    .compliance-table th,.compliance-table td{padding:8px;border-bottom:1px solid rgba(255,255,255,0.03);text-align:left}
+
+    .faq dt{font-weight:700;margin-top:12px}
+    .faq dd{margin:6px 0 0;color:var(--muted)}
+
+    /* Contact */
+    .contact-cta{display:flex;gap:10px;align-items:center;margin-top:12px}
+    .contact-cta .cta{padding:10px 14px}
+
+    /* Footer & ticker */
+    footer{padding:20px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02);margin-top:36px;position:relative;z-index:90}
+    .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .small{font-size:13px;color:var(--muted)}
+
+    .ticker-wrap{position:fixed;left:0;right:0;bottom:0;height:var(--ticker-h);display:flex;align-items:center;background:linear-gradient(180deg, rgba(11,18,32,0.98), rgba(11,18,32,0.98));border-top:1px solid rgba(255,255,255,0.02);z-index:80;padding:0 12px;box-sizing:border-box}
+    .ticker{display:inline-block;white-space:nowrap;animation:scroll 20s linear infinite}
+    .ticker span{display:inline-block;padding:0 28px;color:var(--muted);font-size:13px}
+    @keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    @media (prefers-reduced-motion: reduce){ .ticker{animation:none} }
+
+    @media (max-width:980px){
+      .grid{grid-template-columns:1fr}
+      .hero{grid-template-columns:1fr}
+      .values{flex-direction:column}
+      .menu a{display:none}
+      .menu .cta{display:inline-flex}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav" role="navigation" aria-label="Navegação principal">
+      <a class="brand" href="index.html" aria-label="Ir para a página inicial" style="text-decoration:none;display:flex;align-items:center">
+        <img src="logo.png" alt="CyberNexus" />
+        <div style="margin-left:8px">
+          <div class="title">CYBERNEXUS</div>
+          <div style="font-size:12px;color:var(--muted)">Auditoria • Patching • Compliance</div>
+        </div>
+      </a>
+
+      <div class="menu" role="menubar" aria-label="Menu principal">
+        <a href="index.html">Home</a>
+        <a href="servicos-b2b.html">Soluções B2B</a>
+        <a href="servicos-b2c.html">Soluções B2C</a>
+        <a href="sobre.html" aria-current="page">Sobre</a>
+        <a class="cta" href="contactos.html">Agendar</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container" role="main" aria-labelledby="sobre-title">
+    <section class="hero" aria-labelledby="sobre-title">
+      <div>
+        <h1 id="sobre-title" class="headline">Sobre a CyberNexus</h1>
+        <p class="lead">Ajudamos micro, pequenas e médias empresas e famílias a reduzir risco digital com auditorias práticas, gestão de patches, monitorização e consultoria de conformidade.</p>
+        <p class="muted">Entregamos relatórios claros, planos de remediação priorizados e serviços geridos que se adaptam ao tamanho e maturidade do cliente.</p>
+      </div>
+
+      <div style="text-align:right">
+        <img src="logotipo.png" alt="Ilustração sobre a empresa" style="max-width:320px;border-radius:12px;border:1px solid var(--border)" loading="lazy" />
+      </div>
+    </section>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h2 class="section-title">Missão</h2>
+          <p class="muted">Tornar a segurança e a conformidade acessíveis e práticas para organizações que não dispõem de grandes equipas de TI, reduzindo risco com ações mensuráveis e custo previsível.</p>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h2 class="section-title">Visão</h2>
+          <p class="muted">Ser o parceiro de confiança das PME e famílias na jornada para resiliência digital, combinando automação, processos e suporte humano quando necessário.</p>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h2 class="section-title">O que fazemos</h2>
+          <ul style="color:var(--muted);margin:8px 0 0 18px">
+            <li><strong>Auditoria de sistemas:</strong> inventário, scans automatizados e análise manual; relatório com prioridades.</li>
+            <li><strong>Gestão de patches:</strong> automação de updates, janelas de manutenção, testes e rollback.</li>
+            <li><strong>Monitorização:</strong> deteção, triagem inicial e playbooks de resposta.</li>
+            <li><strong>Consultoria de compliance:</strong> GDPR, NIS2 e alinhamento com ISO 27001; políticas e evidências para auditoria.</li>
+            <li><strong>Onboarding e formação:</strong> configuração inicial, documentação e formação para equipas internas.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h2 class="section-title">Provas sociais</h2>
+          <p class="muted">Trabalhamos com PME em retalho, serviços e tecnologia. Relatórios claros e ações práticas que reduzem risco operacional.</p>
+          <blockquote style="margin:12px 0 0;color:var(--muted);font-size:14px">"Relatório claro e ações práticas — reduzimos incidentes em 70%." — Cliente X</blockquote>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h2 class="section-title">Perguntas frequentes</h2>
+          <dl class="faq">
+            <dt>Quanto tempo demora a auditoria?</dt>
+            <dd class="muted">Relatório inicial em 48–72 horas após recolha de dados; auditorias mais profundas dependem do tamanho do ambiente.</dd>
+
+            <dt>O que cobre o patching gerido?</dt>
+            <dd class="muted">Atualizações críticas do SO e aplicações comuns; reinícios podem ser necessários; servidores complexos são tratados em planos B2B.</dd>
+
+            <dt>Como funciona a consultoria para NIS2 / GDPR?</dt>
+            <dd class="muted">Fazemos diagnóstico, produzimos políticas e evidências, e acompanhamos a implementação com um plano de remediação por fases.</dd>
+
+            <dt>Fazem visitas on‑site?</dt>
+            <dd class="muted">Sim — visitas on‑site são possíveis e cobradas à parte quando necessárias (ex.: resolução de incompatibilidades, instalações físicas).</dd>
+          </dl>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h2 class="section-title">Valores</h2>
+          <div class="values" style="margin-top:8px">
+            <div class="value"><strong>Transparência</strong><div class="muted" style="margin-top:6px">Relatórios claros e custos previsíveis.</div></div>
+            <div class="value"><strong>Praticidade</strong><div class="muted" style="margin-top:6px">Soluções aplicáveis sem burocracia.</div></div>
+            <div class="value"><strong>Responsabilidade</strong><div class="muted" style="margin-top:6px">Protegemos dados e respeitamos privacidade.</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h2 class="section-title">Conformidade</h2>
+          <table class="compliance-table" aria-hidden="false">
+            <thead><tr><th>Regime</th><th>O que fazemos</th></tr></thead>
+            <tbody>
+              <tr><td>NIS2</td><td>Avaliação de risco, medidas técnicas, planos de resposta e suporte para reporte de incidentes.</td></tr>
+              <tr><td>ISO 27001</td><td>Alinhamento com requisitos de SGSI; documentação e evidências para certificação.</td></tr>
+              <tr><td>GDPR</td><td>Mapeamento de tratamentos, políticas, DPIAs e suporte para responder a pedidos de titulares.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h2 class="section-title">Serviços avulsos e add‑ons</h2>
+          <ul style="color:var(--muted);margin:8px 0 0 18px">
+            <li>Visita on‑site — 60 € (até 2h)</li>
+            <li>Configuração router + Wi‑Fi mesh — 40 € (remoto) / 120 € (on‑site)</li>
+            <li>Backup cloud 100 GB — 3,99 € / mês</li>
+            <li>Patching remoto (add‑on para B2C Basic) — 3,99 € / mês</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:12px" id="contactos">
+          <h2 class="section-title">Contacto</h2>
+          <p class="muted" style="margin:0 0 8px">Para propostas, agendamentos ou dúvidas técnicas:</p>
+          <div style="display:grid;gap:8px">
+            <div class="muted"><strong>Email:</strong> contacto@cybernexus.pt</div>
+            <div class="muted"><strong>Telefone:</strong> +351 919 657 073</div>
+            <a class="cta" href="contacto1.1.html" style="text-align:center">Solicitar proposta</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div style="display:flex;align-items:center;gap:12px">
+        <img src="logo.png" alt="Logotipo CyberNexus" style="width:28px;height:28px" />
+        <div>
+          <div style="font-weight:700">CYBERNEXUS</div>
+          <div class="small">© 2025 CyberNexus</div>
+        </div>
+      </div>
+      <div class="small">Privacidade • Termos • Segurança</div>
+    </div>
+  </footer>
+
+  <div class="ticker-wrap" aria-hidden="false" role="status" aria-live="polite">
+    <div style="overflow:hidden;white-space:nowrap;width:100%">
+      <div class="ticker" id="ticker">
+        <span>Protegemos os seus dados conforme GDPR.</span>
+        <span>Resposta a propostas em 24–48h.</span>
+        <span>Oferecemos patching automático e serviços geridos.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const root = document.documentElement;
+      const tickerWrap = document.querySelector('.ticker-wrap');
+      const ticker = document.getElementById('ticker');
+      const gap = parseInt(getComputedStyle(root).getPropertyValue('--ticker-gap')) || 12;
+      if(!tickerWrap || !ticker) return;
+
+      function updateTickerHeight(){
+        const rect = tickerWrap.getBoundingClientRect();
+        const height = Math.ceil(rect.height);
+        root.style.setProperty('--ticker-h', height + 'px');
+        document.body.style.paddingBottom = (height + gap) + 'px';
+        const footer = document.querySelector('footer');
+        if(footer){
+          footer.style.marginBottom = (height + gap) + 'px';
+          footer.style.zIndex = 90;
+          footer.style.position = footer.style.position || 'relative';
+        }
+      }
+
+      window.addEventListener('load', updateTickerHeight);
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(updateTickerHeight, 120);
+      });
+
+      const mo = new MutationObserver(() => updateTickerHeight());
+      mo.observe(ticker, { childList: true, subtree: true, characterData: true });
+
+      tickerWrap.addEventListener('mouseenter', () => { ticker.style.animationPlayState = 'paused'; });
+      tickerWrap.addEventListener('mouseleave', () => { ticker.style.animationPlayState = 'running'; });
+
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        ticker.style.animation = 'none';
+      }
+
+      updateTickerHeight();
+    })();
+
+    // Contact quick send (mailto)
+    (function(){
+      const cta = document.querySelector('.cta[href="contactos.html"]');
+      // keep default link; additional handlers can be added if needed
+    })();
+
+    // Accessibility: focus after anchor navigation
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function(){
+        const id = this.getAttribute('href').slice(1);
+        if(!id) return;
+        const el = document.getElementById(id);
+        if(el){
+          setTimeout(()=>{ el.setAttribute('tabindex','-1'); el.focus({preventScroll:true}); }, 300);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
